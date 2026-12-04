@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kepler Drift — The Oakhaven Reach</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Kepler Drift sector view"></canvas>
+
+  <section id="title" class="overlay">
+    <div class="title-block">
+      <p class="kicker">SURVEY CHARTER 14 &middot; THE OAKHAVEN REACH</p>
+      <h1>KEPLER <span>DRIFT</span></h1>
+      <p class="lede">Pilot the survey vessel <b>SV-14 Albatross</b> through a sector of gravity wells, ion storms and silent relics.
+        Thrust costs fuel; drifting is free. Slingshot the giants, pulse your lidar to reveal what hides in the dark,
+        and chart <b>1,500 data</b> before the charter window closes.</p>
+      <dl class="controls">
+        <div><dt>W / &uarr;</dt><dd>Thrust</dd></div>
+        <div><dt>A D / &larr; &rarr;</dt><dd>Rotate</dd></div>
+        <div><dt>S / &darr;</dt><dd>Retro-brake</dd></div>
+        <div><dt>SHIFT</dt><dd>Overdrive burn</dd></div>
+        <div><dt>SPACE / E</dt><dd>Pulse-scan</dd></div>
+        <div><dt>M</dt><dd>Starmap &amp; upgrades</dd></div>
+        <div><dt>HOVER</dt><dd>Telemetry &amp; fuel cost</dd></div>
+        <div><dt>CLICK</dt><dd>Set nav waypoint</dd></div>
+      </dl>
+      <div class="launch-row">
+        <button id="launch" type="button">LAUNCH EXPEDITION <kbd>ENTER</kbd></button>
+        <span id="seed-label" class="fine">SECTOR SEED</span>
+      </div>
+      <p class="zones"><i class="z inner"></i>Inner Haven <i class="z amber"></i>Amber Belt <i class="z outer"></i>Outer Abyss <em>&mdash; deeper zones pay more and bite harder</em></p>
+    </div>
+  </section>
+
+  <section id="card" class="overlay hidden" aria-live="polite">
+    <article class="card">
+      <header>
+        <p id="card-kicker" class="card-kicker">SPECIMEN</p>
+        <p class="card-flag">DISCOVERY</p>
+      </header>
+      <div class="card-body">
+        <canvas id="specimen" width="216" height="216"></canvas>
+        <div class="card-text">
+          <h2 id="card-title">Site</h2>
+          <p id="card-lore" class="lore"></p>
+          <div id="card-stats" class="card-stats"></div>
+        </div>
+      </div>
+      <p class="choose">CHOOSE ONE &mdash; THIS DECISION IS PERMANENT</p>
+      <div class="choices">
+        <button id="choice-0" type="button" class="choice"><kbd>1</kbd><span class="choice-label"></span><span class="choice-chips"></span></button>
+        <button id="choice-1" type="button" class="choice"><kbd>2</kbd><span class="choice-label"></span><span class="choice-chips"></span></button>
+      </div>
+    </article>
+  </section>
+
+  <section id="end" class="overlay hidden">
+    <article class="summary">
+      <p class="kicker">EXPEDITION SUMMARY</p>
+      <h2 id="end-title">MISSION COMPLETE</h2>
+      <p id="end-note" class="lore"></p>
+      <p class="rank-label">SURVEYOR RANK</p>
+      <p id="end-rank" class="rank">Pathfinder</p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="restart" type="button">NEW EXPEDITION <kbd>ENTER</kbd></button>
+    </article>
+  </section>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
